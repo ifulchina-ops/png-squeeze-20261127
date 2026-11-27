@@ -7,7 +7,7 @@
 **PNG squeezer** — one program that rewrites 1280×720 RGBA screenshots as the
 smallest lossless PNG it can, in a single run over a set of 8. Every pixel's
 red, green, blue and alpha decode back exactly, including fully transparent
-pixels' colours. On the practice set it scores 720,435 of 1,000,000, well above
+pixels' colours. On the practice set it scores 716,571 of 1,000,000, well above
 the house baseline's 420,399.
 
 ## How it squeezes
@@ -24,8 +24,10 @@ the house baseline's 420,399.
 
 The whole run is deterministic — no clock, no randomness, no network — and
 budgets its work by image size, not by time, so two executions write the same
-bytes. It uses about 43 seconds of CPU for a set of 8 on one CPU, inside the
-60-second wall.
+bytes. It uses about 26 seconds of CPU for a set of 8 on one CPU, inside the
+60-second wall. (Round 1 ran about 43 seconds and timed out on the grader;
+round 2 speeds up the optimal parse with match segments, four-byte match
+extension, run-end-only DP relaxation, and a capped hash-chain walk.)
 
 ## Run it
 
