@@ -755,9 +755,10 @@ for (const id of readdirSync(I).sort()) {
   if (image.width !== WIDTH || image.height !== HEIGHT) throw new Error(`${id}: not ${WIDTH}x${HEIGHT}`);
   const win = screen(image.rgba, WIDTH, HEIGHT);
   const data = win.data;
-  // Work budget by size (deterministic, not by clock): small filtered data
-  // gets the deeper search and a second cost-refinement round.
-  const opts = data.length <= 1048576 ? { iters: 2, maxChain: 256 } : { iters: 1, maxChain: 256 };
+  // One optimal-parsing round at full chain depth: a second cost-refinement
+  // round buys ~2% on the small images for ~7 s of CPU, and the wall is 60 s,
+  // so the budget is one round everywhere (deterministic, not by clock).
+  const opts = { iters: 1, maxChain: 256 };
   let stream = deflateOptimal(data, opts);
   const z9 = deflateSync(data, { level: 9, memLevel: 9 });
   if (z9.length < stream.length) stream = z9;
